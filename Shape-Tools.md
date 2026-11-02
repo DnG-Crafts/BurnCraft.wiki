@@ -16,7 +16,7 @@ Curves stay curves: welding two circles gives a few smooth arcs, not hundreds of
 
 The **Shape Builder** tool (`B`, on the tool strip next to the Knife) is a quicker way to combine overlapping shapes:
 
-1. Select the overlapping closed shapes, then choose the tool. Every area their outlines enclose is outlined in blue, including the overlaps.
+1. Choose the tool. Every area the shapes' outlines enclose is outlined in blue, including the overlaps. It works on all the shapes you can see; to work on just some of them, select two or more first.
 2. Click an area, or drag across several, to **merge** them into one shape (shown green as you go).
 3. Hold **Alt** and click or drag to **delete** areas instead (shown red).
 
@@ -38,12 +38,16 @@ Each step replaces the selected shapes with the merged shape and what's left of 
 
 **Offset Shapes…** (`Alt+O`) draws a new outline a set distance outside (positive) or inside (negative) the selection, with rounded corners. Tick **Delete original shapes** to replace them. Use it for borders, outlines around text, and making a backing shape.
 
+## Cut Box
+
+**Tools → Cut Box…** adds a rectangle around the selection (or around the whole design if nothing is selected), a set **margin** outside it and with an optional **corner radius**, to cut the piece free after engraving it. It goes on a **new layer that cuts after all the others** (set that layer's speed and power to cut through), or on a layer you choose.
+
 ## Path tools
 
-- **Break Apart** - split a shape made of several outlines (like text or an imported logo) into separate shapes.
+- **Break Apart** - split a shape made of several outlines (like text or an imported logo) into separate shapes. A shape that's a single outline, such as a rectangle, is split into its separate lines and curves instead (a rectangle becomes its four sides).
 - **Auto-Join** - join open lines whose ends meet into continuous paths.
 - **Close Paths** - close open shapes so they can be filled.
-- **Reverse Direction** - change which way the laser travels along a path.
+- **Reverse Direction** - change which way the laser travels along a path (the shape becomes a path). **Reverse Cut Direction** does the same for cutting while keeping the shape as it is; **Reset Cut Start** puts the start point and direction back to automatic (see [Running Jobs](Running-Jobs#cut-order)).
 - **Convert to Path** (Edit menu) and **Delete Duplicates** (Edit menu).
 
 ## Warp and Simplify

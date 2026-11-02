@@ -51,6 +51,8 @@ Jobs run the layers **in number order** (01 first, then 02, …) - so put engrav
 | Speed | In the machine's speed units (mm/s or mm/min, set in Devices). Faster = lighter mark. |
 | Max Power / Min Power | Percent. On Ruida controllers, min power is used at corners and when slowing down; set it a little lower than max. |
 | Number of Passes | Repeat the layer this many times (for cutting thick material). |
+| Z offset | G-code machines with the Z axis enabled (Devices): raise (positive) or lower the laser this far for the layer, from where it was focused. |
+| Z step per pass | G-code machines with the Z axis enabled: lower the laser this far after each pass, to follow a cut down into thick material. |
 | Air Assist | Turns the air pump on for this layer. |
 | Frequency | Pulse frequency (kHz) for galvo / fiber lasers. |
 | Perforate | Cut in dashes: cut a length, skip a gap, repeat. For fold lines and tear-offs. Line modes only. |
@@ -64,6 +66,9 @@ Jobs run the layers **in number order** (01 first, then 02, …) - so put engrav
 | Tabs per shape / Tab size | Leaves small uncut bridges so parts don't fall through the honeycomb. Snap them out afterwards. |
 | Skip inner shapes | Don't put tabs on holes. |
 | Lead-In | Starts each cut this far away, in the scrap, so the start mark isn't on the part. |
+| Overcut | Closed cuts carry on this far past where they started (along the outline again), so the part drops out cleanly instead of hanging on at the start. 0.5 to 1 mm is usually enough. |
+| Laser on delay | G-code machines: at the start of each cut the laser stays on this long (ms) before the head moves, to pierce thick acrylic or wood. On GRBL the laser switches to constant power (M3) for the pause. |
+| Laser off delay | G-code machines: at the end of each cut the laser stays on this long (ms) before turning off. |
 
 ### Fill and Image
 

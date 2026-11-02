@@ -17,6 +17,7 @@ Open **Devices** from the top toolbar or the Laser panel. You can keep any numbe
 - **Connection:** **Ethernet** (enter the controller's **IP address**, shown on the machine's panel under network settings) or **USB**.
 - Set the **work area** and **origin** corner to match your machine.
 - Ruida controllers handle acceleration and corner power themselves; min/max power in the layer settings control the power at corners.
+- **Extra axes** - tick **Z axis** if the machine has a table (or head) that moves up and down, and **U axis** for a 4th axis. The Move tab then shows **Z** and **U** buttons that move the axis while you hold them down, like the arrow keys on the controller's panel. Let go (or press **Stop**) to stop.
 
 ### G-code - diode lasers and hobby machines
 
@@ -24,6 +25,7 @@ For GRBL, Marlin, Smoothieware and similar boards over USB serial.
 
 - **Serial port** and **baud rate** (GRBL is usually 115200; some machines, such as the LaserPecker LP2, use other speeds - check the maker's file or manual).
 - **Full-power S value** - GRBL `$30` (usually 1000), Marlin 255, Smoothieware 1.
+- **Z axis** - for lasers that can move up and down. When **Enabled**, each layer gets a **Z offset** and a **Z step per pass** in the Cut Settings editor. **Relative moves** (on by default) moves Z only relative to where you focused the laser and brings it back at the end of the job; turned off, Z positions are absolute with 0 at focus. Tick **Reversed** if positive Z moves the laser down (or the bed up) on your machine. The Move tab gets **Z Up** and **Down** buttons that move it by the distance beside them.
 - **Home when connecting**, **Raise DTR when connecting** (resets Arduino-based boards; some machines need this off), **Air assist uses M7** instead of M8.
 - **Start / end G-code** - added to every job (for example to turn on a fan or move to a park position).
 - **Macros** - one-click buttons in the Laser panel that send your own G-code (for example a LaserPecker's red dot or electric stand commands).
@@ -53,9 +55,13 @@ The LP2 has its own USB protocol rather than G-code (other LaserPecker models, s
 
 - **Serial port** - the only connection setting. The baud rate is fixed (460800).
 - **Marking field** - fixed at 100 × 100 mm, measured from the top-left.
+- **Machine settings** - the LP2's own settings, under the machine's details in Devices: **Work mode** (flat surface, cylinder, slab or trolley), **Path optimization**, **Beep**, **Reverse direction** (handheld engraving), **Touch buttons**, **Batch engraving button** and **Free mode** (firing without the protective cover, which asks you to confirm). They're saved with the machine, sent to the LP2 each time it connects, and sent straight away when changed while connected (not during a job).
 - **Depth** - layer speeds are shown and typed as depth (1-100 %), as in the LaserPecker app: deeper is slower. Power is the layer's max power.
 - **Frame** traces the job's outline with the preview light for 15 seconds, or until **Stop**.
-- Line layers go to the machine as G-code; **Fill** and **Image** layers as a bitmap with 0.1 mm pixels (a Fill + Line layer goes as G-code). The LP2 takes one file at a time, so a job of several layers, or several passes of an engraving, is sent part by part, each when the one before has finished.
+- Line layers go to the machine as G-code; **Fill** and **Image** layers as a bitmap (a Fill + Line layer goes as G-code).
+- **Resolution** - the LP2 engraves bitmaps at 1K (10 pixels per mm), 1.3K (13.3 per mm) or 2K (20 per mm). Image layers have a **Resolution** drop-down in place of the line interval, in the layer settings and the Cut Settings editor. Fill layers keep their **Interval**, and the nearest resolution is used (0.1 mm for 1K, 0.075 mm for 1.3K, 0.05 mm for 2K). Finer is slower and the file is bigger.
+- **Passes** - the layer's pass count is sent with the job, and the LP2 repeats the passes itself.
+- The LP2 takes one file at a time, so a job of several layers is sent layer by layer, each when the one before has finished.
 - It can't pause from BurnCraft and has no head to jog or home. **Stop** ends a preview; if a job keeps going after **Stop**, press the button on the machine.
 
 ## Work area and origin

@@ -32,16 +32,42 @@ For the last two, **Job origin** (the 3 × 3 dots) picks which point of the job 
 
 ## Preview
 
-**Laser → Preview** (`Alt+P`) shows every burn line, the travel moves (with **Show travel**) and an **estimated time**. Drag the slider to watch the job build up step by step. Switch from **Lines** to **Realistic** to see the job burned into a chosen material. From the preview you can also **Frame** and **Start**.
+**Laser → Preview** (`Alt+P`) shows every burn line, the travel moves (with **Show travel**) and an **estimated time**. Press **Play** to simulate the job: the head moves along it at the speeds it will run, at 1× up to 100× real time, showing the elapsed time and what it's doing (layer, cutting or moving, speed and power). **Stop** goes back to the start, and you can drag the slider to any point. Switch from **Lines** to **Realistic** to see the job burned into a chosen material. From the preview you can also **Frame** and **Start**.
 
 Check the preview for: shapes on the wrong layer, layers with Output off (reported at the top), missing fills (open shapes can't be filled), and the total time.
 
+## Cut order
+
+**View → Show Cut Order** numbers each cut on the design in the order it will run. At each cut's start there's an arrow showing which way it goes, and dashed lines show the moves between cuts. It follows the job exactly: layers in order, holes and inner parts before the shapes around them, then the nearest cut next. It covers cutting lines (Line and Fill + Line layers with Output on), one pass of each, and updates as you edit.
+
+To choose where a cut starts and which way it runs, use the **Cut start** tool (on the tool strip, next to the Shape Builder). It shows the cut order while it's active:
+
+- **Click** a shape's outline where its cut should start. A closed shape starts exactly there; an open line starts from its end nearest the click. Lead-ins and overcut follow the new start.
+- **Shift+click** a shape to cut it the other way round.
+- **Tools → Reverse Cut Direction** reverses the selected shapes, and **Tools → Reset Cut Start** puts them back to automatic.
+
+The start point is kept with the shape: it moves, turns and resizes with it, and is saved in the project. Shapes with a start set by hand keep it; the rest are still ordered automatically around them.
+
+## Check Design
+
+**Laser → Check Design…** looks through the layers that will be output for problems that spoil a job, and lists each with the number of shapes it affects:
+
+- **Open shapes on Fill layers** - they have no inside to fill. **Close** joins each one's ends.
+- **Open shapes on cutting layers** - fine for score lines, but a part cut with one won't drop out. **Close** joins the ends.
+- **Duplicates** - the same shape twice on a layer, so it's cut twice. **Delete copies** keeps one of each.
+- **Shared edges** - lines of different shapes on top of each other (two squares side by side, say), so those lines are cut twice.
+- **Tiny shapes** - smaller than 0.1 mm, usually left over from editing. **Delete** removes them.
+- **Outside the work area** - shapes partly or wholly off the bed.
+
+**Select** selects the shapes with that problem, to look at or fix by hand. The list updates as you edit.
+
 ## Before you start
 
-1. Material flat on the bed, laser focused.
-2. Air assist and extraction on.
-3. **Frame** to check the position.
-4. Lid closed, and stay with the machine.
+1. **Laser → Check Design**, if the design came from another program.
+2. Material flat on the bed, laser focused.
+3. Air assist and extraction on.
+4. **Frame** to check the position.
+5. Lid closed, and stay with the machine.
 
 ## Run in Sections
 

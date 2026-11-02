@@ -25,13 +25,13 @@ Hover from one open menu to the next to switch between them, as in any Windows p
 | **File** | New, Open, Open Recent, Save, Save As, Import, Export SVG/DXF, Save G-code |
 | **Edit** | Undo/Redo, Cut/Copy/Paste, Paste in Place, Duplicate, Delete, selection commands, Group, Lock, Convert to Path, Delete Duplicates |
 | **Arrange** | Align, Distribute, Dock, Same width/height, Order, Mirror, Rotate, Move to Bed Centre, arrays, Nest, Place on Each Slot, Fit Into Box, Split into Tiles, Parameters & Constraints |
-| **Tools** | Offset, Boolean, path tools, Round All Corners, text on path, Copy Along Path, Warp, Simplify, Stencil, Contour Cut, Inlay, Rubber Stamp, Trace, Photo to Lines, Shadow Box, Crop/Clip, Barcode, Monogram, Material Test, Makers |
-| **Laser** | Preview, Frame, Start, Run in Sections, Go to Origin, Rotary Setup |
-| **View** | Zoom, Rulers, snapping, Burn Preview, Smart Guides, Show Constraints, Symmetry, Clear Guides, grid spacing, units, work area |
+| **Tools** | Offset, Cut Box, Boolean, path tools, Round All Corners, text on path, Copy Along Path, Warp, Simplify, Stencil, Contour Cut, Inlay, Rubber Stamp, Trace, Photo to Lines, Shadow Box, Crop/Clip, Barcode, Monogram, Material Test, Makers |
+| **Laser** | Check Design, Preview, Frame, Start, Run in Sections, Go to Origin, Rotary Setup |
+| **View** | Zoom, Rulers, snapping, Burn Preview (shows pictures dithered as they'll burn), Smart Guides, Show Cut Order, Show Constraints, Symmetry, Clear Guides, grid spacing, units, work area |
 
 ## Top toolbar
 
-Quick buttons for the most used commands: New, Open, Save, Import, Export; Undo, Redo; Cut, Copy, Paste, Delete; Zoom to bed, Zoom in/out, Zoom to selection; Camera, Devices, Settings, Material Test, Preview; Group/Ungroup; Mirror; Align and Distribute. Hover any icon to see what it does and its shortcut.
+Quick buttons for the most used commands: New, Open, Save, Import, Export; Undo, Redo; Cut, Copy, Paste, Delete; Zoom to bed, Zoom in/out, Zoom to selection; Camera, Devices, Settings, Material Test, Preview; Group/Ungroup; Mirror; Align and Distribute. At the end are on/off buttons for **Snap to Grid**, **Snap to Objects**, **Smart Guides**, **Show Cut Order** and **Burn Preview** (the same settings as the View menu; a lit button is on). Hover any icon to see what it does and its shortcut. On a narrow window the toolbar wraps onto a second row.
 
 ## Edit bar
 
@@ -56,6 +56,7 @@ Drawing and editing tools, then quick buttons for common commands. If the window
 | Trim | | Click a piece of outline to delete it back to the lines crossing it |
 | Knife | | Drag a line across shapes to split them |
 | Shape Builder | B | Click or drag across overlapping areas to merge them (Alt: delete) |
+| Cut start | | Click an outline where its cut should start (Shift+click: cut it the other way round); shows the cut order |
 | Dimension | | Drag to add a measured dimension (never cut) |
 | Image eraser | | Rub out parts of a picture |
 | Round corner | | Click corners to round or chamfer them one at a time |

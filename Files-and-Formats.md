@@ -6,6 +6,7 @@ BurnCraft saves projects as **`.bcproj`** files. Pictures are stored inside the 
 
 - **File → New** (`Ctrl+N`), **Open** (`Ctrl+O`), **Save** (`Ctrl+S`), **Save As** (`Ctrl+Shift+S`).
 - **File → Open Recent** lists your last 10 projects.
+- **Open** also opens LightBurn (`.lbrn2`, `.lbrn`) and RDWorks (`.rld`) projects, as a new design that hasn't been saved yet; **Save** then asks where to save it as a `.bcproj`. To add one to the design you're working on instead, use **Import**.
 - The window title shows `*` when there are unsaved changes; closing asks before throwing them away.
 
 ## Your work is safe
@@ -28,6 +29,7 @@ BurnCraft saves projects as **`.bcproj`** files. Pictures are stored inside the 
 | Photoshop (`.psd`, `.psb`) | The flattened picture (what you'd see with every layer showing), imported like any picture to engrave or trace. Layers aren't read; 8- and 16-bit greyscale, RGB and CMYK files, saved uncompressed or with RLE (the default). |
 | LightBurn projects (`.lbrn2`, `.lbrn`) | Layers and their settings, shapes, groups, paths, pictures and editable text. You can choose to bring in all layer settings or only for layers not already used. |
 | LightBurn device files (`.lbdev`) and bundles (`.lbzip`) | Imported as machines, from the Devices window (**Import…**). |
+| RDWorks projects (`.rld`, saved by RDWorks V8) | Each layer in RDWorks' layer list becomes a layer here, in the same order, with its colour, mode (Laser Cut becomes Line; Laser Scan becomes Image for pictures, otherwise Fill), speed, min/max power, output switch and scan interval. Lines and curves, text (as outlines), pictures, dots (as tiny 0.2 mm circles) and groups come in where they were on RDWorks' work area; if that was bigger than yours, the design is moved onto your bed. Other scan settings, layer priority and laser 2 power aren't read. Files from other RDWorks versions aren't supported yet. |
 | BurnCraft device files (`.bcdev`) | Machines exported from BurnCraft (**Export…** in Devices), with every setting. |
 | G-code (`.gcode`, `.nc`, `.gc`) | The moves made with the laser on, as lines (arcs included; mm or inches). Each power level goes on its own layer. |
 | HPGL (`.hpgl`, `.plt`) | Plotter and cutter files: the lines drawn with the pen down. Each pen goes on its own layer. |

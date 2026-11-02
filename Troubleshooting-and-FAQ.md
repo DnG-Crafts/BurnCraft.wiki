@@ -52,13 +52,15 @@
 
 **I can't move a shape.** It may be locked (**Edit → Unlock**) or on a hidden layer.
 
-**Imported shapes are cut twice.** The file has shapes on top of each other: use **Edit → Delete Duplicates**.
+**Imported shapes are cut twice.** The file has shapes on top of each other: use **Edit → Delete Duplicates**, or **Laser → Check Design**, which also finds shapes that share an edge.
 
 ## Files
 
 **BurnCraft crashed - is my work lost?** Probably not. Start BurnCraft again and it will offer to restore your last auto-saved version.
 
 **Can I open my LightBurn projects?** Yes - `.lbrn2` and `.lbrn` files open with their layers, settings, shapes, pictures and text. BurnCraft saves in its own `.bcproj` format.
+
+**Can I open my RDWorks projects?** Yes - `.rld` files saved by RDWorks V8 open with their layers, speeds and powers, shapes, text (as outlines), pictures and groups. If one won't open, it may be from another RDWorks version: please send the file in an issue so support can be added.
 
 **PDF/AI import is missing text.** Text inside PDFs isn't imported. In the program you exported from, convert text to outlines (paths) first.
 

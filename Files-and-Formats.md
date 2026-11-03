@@ -6,7 +6,7 @@ BurnCraft saves projects as **`.bcproj`** files. Pictures are stored inside the 
 
 - **File → New** (`Ctrl+N`), **Open** (`Ctrl+O`), **Save** (`Ctrl+S`), **Save As** (`Ctrl+Shift+S`).
 - **File → Open Recent** lists your last 10 projects.
-- **Open** also opens LightBurn (`.lbrn2`, `.lbrn`) and RDWorks (`.rld`) projects, as a new design that hasn't been saved yet; **Save** then asks where to save it as a `.bcproj`. To add one to the design you're working on instead, use **Import**.
+- **Open** also opens LightBurn (`.lbrn2`, `.lbrn`) RDWorks (`.rld`) and LaserPecker Design Space (`.lp2`) projects, as a new design that hasn't been saved yet; **Save** then asks where to save it as a `.bcproj`. To add one to the design you're working on instead, use **Import**.
 - The window title shows `*` when there are unsaved changes; closing asks before throwing them away.
 
 ## Your work is safe
@@ -30,6 +30,7 @@ BurnCraft saves projects as **`.bcproj`** files. Pictures are stored inside the 
 | LightBurn projects (`.lbrn2`, `.lbrn`) | Layers and their settings, shapes, groups, paths, pictures and editable text. You can choose to bring in all layer settings or only for layers not already used. |
 | LightBurn device files (`.lbdev`) and bundles (`.lbzip`) | Imported as machines, from the Devices window (**Import…**). |
 | RDWorks projects (`.rld`, saved by RDWorks V8) | Each layer in RDWorks' layer list becomes a layer here, in the same order, with its colour, mode (Laser Cut becomes Line; Laser Scan becomes Image for pictures, otherwise Fill), speed, min/max power, output switch and scan interval. Lines and curves, text (as outlines), pictures, dots (as tiny 0.2 mm circles) and groups come in where they were on RDWorks' work area; if that was bigger than yours, the design is moved onto your bed. Other scan settings, layer priority and laser 2 power aren't read. Files from other RDWorks versions aren't supported yet. |
+| LaserPecker Design Space projects (`.lp2`) | Shapes, paths, pictures and groups come in where they were on the LP2's work area. The app's layers become Fill (shapes set to fill), Picture, Line and Cut layers with their depth, power, passes and resolution. Text comes in as editable text in the same font and size (if the font isn't installed, the default font is used, with a note); curved text comes in straight. Hidden objects are kept on a hidden copy of their layer ("Fill (hidden)" and so on) that isn't shown or engraved. Skew is dropped. |
 | BurnCraft device files (`.bcdev`) | Machines exported from BurnCraft (**Export…** in Devices), with every setting. |
 | G-code (`.gcode`, `.nc`, `.gc`) | The moves made with the laser on, as lines (arcs included; mm or inches). Each power level goes on its own layer. |
 | HPGL (`.hpgl`, `.plt`) | Plotter and cutter files: the lines drawn with the pen down. Each pen goes on its own layer. |

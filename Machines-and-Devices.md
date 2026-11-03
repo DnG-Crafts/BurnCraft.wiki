@@ -54,15 +54,18 @@ GRBL keeps its own configuration in the controller: steps per mm, speeds, accele
 The LP2 has its own USB protocol rather than G-code (other LaserPecker models, such as the LP2 Plus, use GRBL and a device file). It shows up as a CH340 serial port; on Windows install the CH340 driver, and close the LaserPecker app first.
 
 - **Serial port** - the only connection setting. The baud rate is fixed (460800).
-- **Marking field** - fixed at 100 × 100 mm, measured from the top-left.
-- **Machine settings** - the LP2's own settings, under the machine's details in Devices: **Work mode** (flat surface, cylinder, slab or trolley), **Path optimization**, **Beep**, **Reverse direction** (handheld engraving), **Touch buttons**, **Batch engraving button** and **Free mode** (firing without the protective cover, which asks you to confirm). They're saved with the machine, sent to the LP2 each time it connects, and sent straight away when changed while connected (not during a job).
+- **Marking field** - 100 × 100 mm, measured from the top-left. With the **Electric roller** on it becomes 100 mm wide by 2000 mm long (the roller carries the work along Y), as in the LaserPecker app; the work area changes as soon as you switch the roller on or off.
+- **Machine settings** - the LP2's own settings, under the machine's details in Devices: **Electric roller** (the Versatile Electric Roller: off for a flat surface; on, with its **Roller mode** of cylinder, slab or trolley, and turning it back on returns to the roller mode used last, cylinder at first), **Path optimization**, **Beep**, **Reverse direction** (handheld engraving), **Touch buttons**, **Batch engraving button** and **Free mode** (firing without the protective cover, which asks you to confirm). When BurnCraft connects it reads them from the LP2 and writes the same values straight back, as the LaserPecker app does (the LP2 beeps), so Devices shows what the machine has. If you changed any in Devices while disconnected (since BurnCraft started), your choices are written instead; a change you make is sent straight away (not during a job), and settings BurnCraft doesn't show are left as they were.
 - **Depth** - layer speeds are shown and typed as depth (1-100 %), as in the LaserPecker app: deeper is slower. Power is the layer's max power.
-- **Frame** traces the job's outline with the preview light for 15 seconds, or until **Stop**.
+- **Frame** traces the job's outline with the preview light for 15 seconds, or until **Stop**. While it's lit, moving the design or changing the selection frames it again after half a second. **Frame centre** points the light at just the middle of the job, for lining it up. With the roller on, once the frame is lit, **Roll preview** turns the roller so the frame runs along the whole job and **Stop rolling** holds it still. With the electric roller on, the LP2 only engraves pictures, so line layers are sent as a picture of their lines, and only one layer can be engraved at a time.
 - Line layers go to the machine as G-code; **Fill** and **Image** layers as a bitmap (a Fill + Line layer goes as G-code).
 - **Resolution** - the LP2 engraves bitmaps at 1K (10 pixels per mm), 1.3K (13.3 per mm) or 2K (20 per mm). Image layers have a **Resolution** drop-down in place of the line interval, in the layer settings and the Cut Settings editor. Fill layers keep their **Interval**, and the nearest resolution is used (0.1 mm for 1K, 0.075 mm for 1.3K, 0.05 mm for 2K). Finer is slower and the file is bigger.
 - **Passes** - the layer's pass count is sent with the job, and the LP2 repeats the passes itself.
 - The LP2 takes one file at a time, so a job of several layers is sent layer by layer, each when the one before has finished.
-- It can't pause from BurnCraft and has no head to jog or home. **Stop** ends a preview; if a job keeps going after **Stop**, press the button on the machine.
+- **Pause**, **Resume** and **Stop** work as in the LaserPecker app (Stop ends the job, or a preview). There's no head to jog or home.
+- **Preview light power** - how bright **Frame** is (1 to 10; 1 is the LaserPecker app's own). Higher is easier to see but can mark some materials.
+- If the roller is on but the LP2 doesn't report it as connected, the Console tab says so; the job still runs, as in the LaserPecker app. If the LP2 raises its laser temperature alarm or reports a failed job, it's shown (and logged in the Console tab).
+- Progress follows the pass the LP2 reports, so a job with several passes fills the bar once.
 
 ## Work area and origin
 

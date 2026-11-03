@@ -62,6 +62,8 @@
 
 **Can I open my RDWorks projects?** Yes - `.rld` files saved by RDWorks V8 open with their layers, speeds and powers, shapes, text (as outlines), pictures and groups. If one won't open, it may be from another RDWorks version: please send the file in an issue so support can be added.
 
+**Can I open my LaserPecker Design Space projects?** Yes - `.lp2` files open with their shapes, editable text, pictures, groups, hidden objects and layer settings.
+
 **PDF/AI import is missing text.** Text inside PDFs isn't imported. In the program you exported from, convert text to outlines (paths) first.
 
 ## Still stuck?

@@ -19,12 +19,14 @@ BurnCraft is currently built from source. It runs on **Windows** 10 and 11, **ma
 
    On **macOS**, run `sh scripts/macos-app.sh` instead to get **BurnCraft.app** (in `target/release`): drag it to Applications and open it like any other app, without a Terminal window.
 
+   On **Linux**, `sh scripts/linux-install.sh` builds it and adds BurnCraft to the applications menu with its icon (`--remove` takes it out again).
+
 ## 2. Add your laser
 
 BurnCraft starts with no machines. On the first run the **Devices** window opens by itself; later, open it with the **Devices** icon on the top toolbar or the **Devices** button in the Laser panel (which shows **Add your laser…** until a machine is added).
 
 1. Open **Devices**.
-2. If the laser is plugged in by USB and switched on, click **Find My Laser**. BurnCraft checks each port, lists the lasers it finds, and **Add Machine** sets one up with the right port and baud rate.
+2. If the laser is plugged in by USB and switched on, click **Find My Laser**. BurnCraft checks each port, lists the lasers it finds, and **Add Machine** sets one up with the right port and baud rate (and, for GRBL, the work area the controller reports).
 3. Otherwise click **Create Manually** and follow the steps:
    - **Controller:** *Ruida* for most CO2 lasers, *GRBL* (or Marlin / Smoothieware) for diode lasers and hobby machines, or *Galvo* for fiber/UV markers.
    - **Connection:** for Ruida, *Ethernet* (enter the controller's IP address, e.g. `192.168.1.100`, and click **Check connection**) or *USB*. For G-code machines, the serial port and baud rate.

@@ -9,11 +9,12 @@ Open **Laser → Rotary Setup…** (`Ctrl+Shift+R`).
 - **Enable rotary** - also switchable with the **Rotary** checkbox in the Laser panel.
 - **Type:**
   - **Roller** - the object rests on two rollers. Enter the **roller diameter** (the driven roller, not the object).
-  - **Chuck** - the object is held at one end and turns directly. Enter the **object diameter** at the spot being engraved; the circumference is shown.
+  - **Chuck** - the object is held at one end and turns directly. Enter the **object diameter** at the spot being engraved, or its **circumference** (easier to measure with a tape round the object): each updates the other.
 - **Travel per rotation** - how far the controller moves the rotary's axis for one full turn. Use **Rotate once** to test: the object should turn exactly one full turn. Adjust until it does.
 - **Axis:**
   - **Replaces Y** - the rotary is plugged in where the Y motor was (most CO2 machines and diode lasers).
   - **A axis (4th axis)** - for controllers with a separate rotary output (4-axis GRBL boards).
+  - **Z axis** - for a rotary (usually a chuck) wired to the controller's Z output. While the rotary is on, layers' Z offsets and steps aren't sent, since Z turns the rotary.
 
 ## Using it
 
